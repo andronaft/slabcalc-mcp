@@ -23,6 +23,11 @@ MAX_LONG = 5000  # ft or m: far above any slab, footing or wall, low enough that
 MAX_SHORT = 1000  # in or cm
 MAX_COUNT = 10000
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _ro(title: str) -> ToolAnnotations:
+    """READ_ONLY with the tool's title: directories (Claude's) read annotations.title."""
+    return READ_ONLY.model_copy(update={"title": title})
 CAVEAT = ("Estimates for ordering, not an engineered design: the ready-mix plant, your engineer and the local code "
           "decide the mix, thickness, reinforcement and joints.")
 
@@ -149,7 +154,7 @@ class Rect(BaseModel):
     width: float = Field(gt=0, le=MAX_LONG, allow_inf_nan=False, description="ft or m")
 
 
-@server.tool(title="Concrete for a slab: yards, order and bags", annotations=READ_ONLY)
+@server.tool(title="Concrete for a slab: yards, order and bags", annotations=_ro("Concrete for a slab: yards, order and bags"))
 def estimate_concrete_slab(
     thickness_in_or_cm: float = Field(gt=0, le=MAX_SHORT, allow_inf_nan=False,
                                       description="Slab thickness: inches (imperial) or cm (metric); 4 in / 10 cm "
@@ -233,7 +238,7 @@ def estimate_concrete_slab(
                      "once) × (1 + extra %).", "slab", warnings, details)
 
 
-@server.tool(title="Concrete for footings, columns, post holes or a wall", annotations=READ_ONLY)
+@server.tool(title="Concrete for footings, columns, post holes or a wall", annotations=_ro("Concrete for footings, columns, post holes or a wall"))
 def estimate_concrete_footing_column_post(
     kind: Literal["footing", "footing_pads", "round_column", "square_column", "post_holes", "wall"] = Field(
         description="footing: a continuous strip footing; footing_pads: square pads; round_column: Sonotube / "
@@ -336,7 +341,7 @@ def estimate_concrete_footing_column_post(
     return _estimate(units, ft3, extra_percent, own, method, kind, warnings, details)
 
 
-@server.tool(title="Concrete for steps (stairs on grade)", annotations=READ_ONLY)
+@server.tool(title="Concrete for steps (stairs on grade)", annotations=_ro("Concrete for steps (stairs on grade)"))
 def estimate_concrete_stairs(
     steps: int = Field(ge=1, le=100, description="Number of risers"),
     rise_in_or_cm: float = Field(gt=0, le=MAX_SHORT, allow_inf_nan=False, description="Riser height, e.g. 7 in"),
@@ -397,7 +402,7 @@ def _len_text(ft: float, metric: bool) -> str:
     return f"{ft * c.M_PER_FT:.2f}".rstrip("0").rstrip(".") + " m" if metric else c.fmt_feet_inches(ft)
 
 
-@server.tool(title="Rebar grid for a slab: bars, sticks, weight", annotations=READ_ONLY)
+@server.tool(title="Rebar grid for a slab: bars, sticks, weight", annotations=_ro("Rebar grid for a slab: bars, sticks, weight"))
 def estimate_rebar_grid(
     length_ft_or_m: float = Field(gt=0, le=1000, allow_inf_nan=False),
     width_ft_or_m: float = Field(gt=0, le=1000, allow_inf_nan=False),
@@ -516,7 +521,7 @@ class TapeResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Add, subtract, multiply tape-measure lengths (feet-inch-fractions)", annotations=READ_ONLY)
+@server.tool(title="Add, subtract, multiply tape-measure lengths (feet-inch-fractions)", annotations=_ro("Add, subtract, multiply tape-measure lengths (feet-inch-fractions)"))
 def calculate_tape_measure(
     steps: list[TapeStep] = Field(min_length=1, max_length=50, description="Left to right, like a construction "
                                                                            "calculator"),
