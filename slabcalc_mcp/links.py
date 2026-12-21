@@ -15,7 +15,7 @@ APP = {
     "name": "SlabCalc: Concrete Calculator",
     "slug": "slabcalc",
     "calculator": "/calculators/concrete/concrete-slab-calculator.html",
-    "google_play": False,  # no "play" link in my_space/src/apps.json yet (status: testing)
+    "google_play": True,
     "app_store": None,
     "repo": "https://github.com/andronaft/slabcalc-mcp",
 }

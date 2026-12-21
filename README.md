@@ -10,7 +10,8 @@ It is the calculator of the **[SlabCalc](https://zhukovskyi.space/apps/slabcalc/
 Dart to Python and checked against the app's own test values. The same calculator runs in the browser:
 [concrete slab calculator](https://zhukovskyi.space/calculators/concrete/concrete-slab-calculator.html).
 
-- App: [zhukovskyi.space/apps/slabcalc](https://zhukovskyi.space/apps/slabcalc/)
+- App: [Google Play](https://play.google.com/store/apps/details?id=com.andrii.slabcalc) ·
+  [zhukovskyi.space/apps/slabcalc](https://zhukovskyi.space/apps/slabcalc/)
 - Server: `https://mcp.zhukovskyi.space/slabcalc/mcp` (streamable HTTP)
 
 ## Tools
